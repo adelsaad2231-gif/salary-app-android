@@ -5,60 +5,60 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Salary Calc</title>
 <style>
-:root{--p:#1565C0;--p2:#E3F0FF;--bg:#F2F5FA;--t:#1B2430;--m:#6B7686;--r:#E65100;--g:#2E7D32;--o:#EF6C00;--card:#fff;--bd:#D5DCE8}
-[data-theme=dark]{--p2:#1B2A44;--bg:#0D1017;--t:#E8ECF3;--m:#8B94A6;--card:#161B26;--bd:#262C38;--g:#4ADE80;--r:#FB8C00}
-[data-theme=dark] .sum .net,[data-theme=dark] .card h2,[data-theme=dark] .c-lv{color:#5B9DFF}
-[data-theme=dark] .btn.s{color:#5B9DFF}
+:root{--p:#1565C0;--p2:#E3EEFC;--pt:#0D3B75;--bg:#FAFAFA;--t:#1C1B1F;--m:#5F6368;--r:#C62828;--g:#2E7D32;--o:#EF6C00;--o2:#FDE9D9;--card:#fff;--cardb:#fff;--bd:#D9E2EF;--grad:#1565C0;--onp:#fff;--navbg:#EAF1FA;--navbd:#C9D6E8;--shadow:0 2px 6px #00000014;--inb:#fff}
+[data-theme=dark]{--p:#5E92F3;--p2:#14283F;--pt:#B6D4FF;--bg:#000;--t:#E6E1E5;--m:#B0B3B8;--r:#FF6B6B;--g:#4ADE80;--o:#FF8A3D;--o2:#3A2412;--card:#080C14;--cardb:#080C148C;--bd:#9DB7FF1F;--grad:linear-gradient(90deg,#4E78FF,#40CDF0);--onp:#000;--navbg:#090B10;--navbd:#9DB7FF33;--shadow:none;--inb:#080C14AA}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-bottom:40px}
-header{background:var(--p);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:19px;margin:0}
-header button{background:#ffffff33;color:#fff;border:0;border-radius:20px;padding:6px 14px;font-size:14px}
-main{max-width:560px;margin:0 auto;padding:12px}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
-.card h2{font-size:15px;margin:0 0 10px;color:var(--p)}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Roboto,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-weight:500;padding-bottom:110px}
+[data-theme=dark] body{background:radial-gradient(circle at 0% 0%,#14284066,transparent 45%) fixed,#000}
+main{max-width:560px;margin:0 auto;padding:22px 12px 12px}
+.card{background:var(--cardb);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:0 0 10px;color:var(--pt);font-weight:700}
 label{display:block;font-size:12px;color:var(--m);margin:8px 0 3px}
-input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;font-size:15px;background:var(--card);color:var(--t)}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:16px;font-size:15px;background:var(--inb);color:var(--t);font-family:inherit}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:11px;font-size:15px;width:100%;margin-top:10px}
-.btn.s{background:var(--p2);color:var(--p)}
-.btn.d{background:linear-gradient(135deg,#FFA726,#F57C00);color:#fff}
-.tabs{display:flex;gap:6px}.tabs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-size:13px;color:var(--t)}
-.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.btn{background:var(--grad);color:var(--onp);border:0;border-radius:28px;min-height:54px;padding:0 14px;font-size:15px;font-weight:700;width:100%;margin-top:10px;font-family:inherit}
+.btn.s{background:var(--p2);color:var(--pt)}
+.btn.d{background:var(--o);color:#fff}
+.btn.x{background:transparent;color:var(--m);border:1px solid var(--bd);min-height:44px;font-weight:500}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;min-height:44px;padding:0 4px;border-radius:16px;border:1px solid var(--bd);background:var(--inb);font-size:13px;color:var(--t);font-weight:500;font-family:inherit}
+.tabs button.on{background:var(--grad);color:var(--onp);border-color:transparent;font-weight:700}
+.sum .net{border-top:2px solid var(--p2);margin-top:6px;padding-top:10px;font-weight:700;font-size:18px;color:var(--pt)}
 .sum div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
-.sum .net{border-top:2px solid var(--p2);margin-top:6px;padding-top:10px;font-weight:700;font-size:18px;color:var(--p)}
-.pos{color:var(--g)}.neg{color:var(--r)}
+.pos{color:var(--g)}.neg{color:var(--o)}
 .day{border-top:1px solid var(--bd);padding:8px 0}
 .day:first-child{border-top:0}
-.dh{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.dh{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
 .it{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--m);padding:3px 0}
-.it button{border:0;background:none;color:var(--r);font-size:18px}
+.it button{border:0;background:none;font-size:18px;padding:4px 8px;font-family:inherit}
+.it .dl{color:var(--r)}.it .ed{color:var(--p);font-size:16px}
+.note{font-size:12px;color:var(--m);padding:0 0 4px;font-weight:400}
 .chip{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12px;margin-inline-end:6px}
-.c-ot{background:#2E7D3226;color:var(--g)}.c-ded{background:color-mix(in srgb,var(--r) 14%,transparent);color:var(--r)}.c-lv{background:var(--p2);color:var(--p)}
-.nav{display:flex;gap:0;background:var(--p);padding:0 12px 10px}.nav button{flex:1;border:0;background:#ffffff26;color:#fff;padding:10px;font-size:15px;font-weight:600}.nav button:first-child{border-radius:12px 0 0 12px}.nav button:last-child{border-radius:0 12px 12px 0}[dir=rtl] .nav button:first-child{border-radius:0 12px 12px 0}[dir=rtl] .nav button:last-child{border-radius:12px 0 0 12px}.nav button.on{background:#fff;color:var(--p)}
+.c-ot{background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g)}.c-ded{background:var(--o2);color:var(--o)}.c-lv{background:var(--p2);color:var(--pt)}
 .small{font-size:12px;color:var(--m)}
 #msg{font-size:12px;color:var(--m);margin-top:6px;min-height:16px}
-.hbtns{display:flex;gap:6px;align-items:center}.hbtns .ic{border-radius:50%;padding:5px 9px;font-size:13px;line-height:1.2}.hbtns .ic.on{background:#fff}
-
-header,.nav{background:linear-gradient(135deg,#0D47A1,#1E88E5 60%,#42A5F5)!important}.btn:not(.s):not(.d),.tabs button.on{background:linear-gradient(135deg,#0D47A1,#1E88E5 60%,#42A5F5)!important;border-color:transparent}.nav button.on{background:#fff}
-body{background:linear-gradient(180deg,#EAF2FF,#F7F9FC 40%) fixed,var(--bg)!important;min-height:100vh}[data-theme=dark] body{background:linear-gradient(180deg,#0A1224,#0D1017 45%) fixed,var(--bg)!important}
-.sum{background:linear-gradient(135deg,var(--card),var(--p2))!important}.btn.d{background:linear-gradient(135deg,#FFA726,#E65100)!important}.card{box-shadow:0 2px 10px #1565C022}
-
-.nav button{padding:10px 4px}
+.lc{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;gap:10px}
+.lc button{background:var(--p2);color:var(--pt);border:0;border-radius:20px;padding:8px 18px;font-size:14px;font-weight:600;font-family:inherit}
+.lc .seg{display:flex;gap:6px}.lc .seg button.on{background:var(--grad);color:var(--onp)}
+.lc input[type=checkbox]{width:22px;height:22px;accent-color:var(--p)}
+.remind{background:var(--p2);border-color:transparent}
+.remind h2{margin-bottom:6px}.remind .big{font-size:22px;font-weight:700;color:var(--pt)}
 .ring{display:flex;align-items:center;gap:16px}.ring svg{flex:none}.ring .lt{flex:1}.ring .lt div{display:flex;justify-content:space-between;padding:4px 0;font-size:14px}
-.bar{height:8px;border-radius:8px;background:var(--p2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0D47A1,#42A5F5)}
+.bar{height:8px;border-radius:8px;background:var(--p2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--grad);border-radius:8px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--m);margin-top:6px;justify-content:center}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
 .mrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}.mrow:first-of-type{border-top:0}
-.mrow .mn{font-weight:700;font-size:14px}.mrow .ms{font-size:11px;color:var(--m);margin-top:2px}.mrow .mv{text-align:end}.mrow .mv b{font-size:15px;color:var(--p)}[data-theme=dark] .mrow .mv b{color:#5B9DFF}
+.mrow .mn{font-weight:700;font-size:14px}.mrow .ms{font-size:11px;color:var(--m);margin-top:2px}.mrow .mv{text-align:end}.mrow .mv b{font-size:15px;color:var(--pt)}
 .mrow .mv div{font-size:11px;margin-top:2px}
-[data-theme=dark] header,[data-theme=dark] .nav{background:linear-gradient(135deg,#061A3D,#0B3068 60%,#10498F)!important}
+.nav{position:fixed;left:12px;right:12px;bottom:12px;height:64px;border-radius:32px;border:1px solid var(--navbd);background:var(--navbg);box-shadow:0 4px 14px #00000026;padding:0 8px;display:flex;align-items:center;z-index:9;max-width:536px;margin:0 auto}
+.nav button{flex:1;height:48px;border:0;background:none;border-radius:24px;margin:0 2px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--m);font-size:13px;font-weight:500;font-family:inherit}
+.nav button svg{width:22px;height:22px;fill:currentColor}
+.nav button span{display:none}
+.nav button.on{background:var(--grad);color:var(--onp);font-weight:600}.nav button.on span{display:inline}
 </style>
 </head>
 <body>
-<header><h1 id="ttl"></h1><div class="hbtns"><button class="ic" id="thL" title="Light">☀️</button><button class="ic" id="thD" title="Dark">🌙</button><button id="lang"></button></div></header>
-<nav class="nav"><button id="nMain"></button><button id="nArc"></button><button id="nSet"></button></nav>
 <main>
 <section id="pMain">
+<div id="remind"></div>
 <div class="card">
   <label id="l_month"></label><input type="month" id="month">
   <div class="small" id="period" style="margin-top:6px"></div>
@@ -69,7 +69,9 @@ body{background:linear-gradient(180deg,#EAF2FF,#F7F9FC 40%) fixed,var(--bg)!impo
   <label id="l_date"></label><input type="date" id="date">
   <div class="tabs" id="tabs" style="margin-top:10px"></div>
   <div id="form"></div>
+  <label id="l_note"></label><input type="text" id="note" maxlength="120">
   <button class="btn" id="add"></button>
+  <button class="btn x" id="cancelEdit" style="display:none"></button>
   <div id="msg"></div>
 </div>
 <div class="card"><h2 id="h_days"></h2><div id="days"></div></div>
@@ -82,6 +84,13 @@ body{background:linear-gradient(180deg,#EAF2FF,#F7F9FC 40%) fixed,var(--bg)!impo
 <div class="card"><h2 id="h_arc"></h2><div id="arc"></div></div>
 </section>
 <section id="pSet" style="display:none">
+<div class="card">
+  <h2 id="h_look"></h2>
+  <div class="lc"><span id="l_lang"></span><button id="lang"></button></div>
+  <div class="lc"><span id="l_theme"></span><div class="seg"><button id="thL"></button><button id="thD"></button></div></div>
+  <div class="lc"><span id="l_rem"></span><input type="checkbox" id="remOn"></div>
+  <div class="small" id="remHint"></div>
+</div>
 <div class="card">
   <h2 id="h_set"></h2>
   <label id="l_sal"></label><input type="number" id="salary" inputmode="decimal">
@@ -100,30 +109,38 @@ body{background:linear-gradient(180deg,#EAF2FF,#F7F9FC 40%) fixed,var(--bg)!impo
 </div>
 </section>
 </main>
+<nav class="nav">
+<button id="nMain"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span id="nMainT"></span></button>
+<button id="nArc"><svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg><span id="nArcT"></span></button>
+<button id="nSet"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 000-1.88l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7 7 0 00-1.62-.94l-.36-2.54a.5.5 0 00-.5-.42h-3.84a.5.5 0 00-.5.42l-.36 2.54a7 7 0 00-1.62.94l-2.39-.96a.5.5 0 00-.6.22L2.7 8.84a.5.5 0 00.12.64l2.03 1.58a7.07 7.07 0 000 1.88l-2.03 1.58a.5.5 0 00-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54a7 7 0 001.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 00-.12-.64zM12 15.6A3.6 3.6 0 1115.6 12 3.6 3.6 0 0112 15.6z"/></svg><span id="nSetT"></span></button>
+</nav>
 <script>
 const T={
-ar:{ttl:"Salary Calc",lang:"English",month:"الشهر",sal:"المرتب الشهري",nMain:"الرئيسية",nSet:"الإعدادات",bonus:"بونص يدوي (المبلغ)",fix:"بونص ثابت (يضاف على المرتب)",fixl:"البونص الثابت",manb:"بونص يدوي",sd:"يوم بداية الشهر",base:"الأساس للحساب",period:"الفترة",basehint:"الأساس للحساب = المرتب = ",basic:"الأساس",sum:"ملخص الشهر",hr:"سعر الساعة",ot:"الإضافي",ded:"الخصومات",net:"صافي المرتب",add:"إضافة سجل ليوم",date:"التاريخ",
+ar:{look:"اللغة والمظهر",ll:"اللغة",lth:"المظهر",tl:"فاتح",td:"داكن",remon:"تذكير يوم 25 بصافي المرتب",remh:"يظهر كبطاقة أعلى الرئيسية لما تفتح التطبيق في آخر يوم من الشهر (يوم 25).",remt:"النهاردة آخر يوم في الشهر. صافي مرتبك",note:"ملاحظة (اختياري)",save:"حفظ التعديل",cancel:"إلغاء التعديل",editt:"تعديل سجل",saved:"تم حفظ التعديل",lang:"English",month:"الشهر",sal:"المرتب الشهري",nMain:"الرئيسية",nSet:"الإعدادات",bonus:"بونص يدوي (المبلغ)",fix:"بونص ثابت (يضاف على المرتب)",fixl:"البونص الثابت",manb:"بونص يدوي",sd:"يوم بداية الشهر",base:"الأساس للحساب",period:"الفترة",basehint:"الأساس للحساب = المرتب = ",basic:"الأساس",sum:"ملخص الشهر",hr:"سعر الساعة",ot:"الإضافي",ded:"الخصومات",net:"صافي المرتب",add:"إضافة سجل ليوم",date:"التاريخ",
 tOt:"إضافي",tDed:"خصم",tLv:"إجازة",hours:"عدد الساعات",mult:"المعامل",half:"نصف يوم",full:"يوم كامل",count:"العدد",days:"أيام الشهر",none:"لا توجد سجلات",
 lv:"Annual",bal:"الرصيد",used:"المستخدم",rem:"المتبقي",set:"الإعدادات",dpm:"أيام الشهر",hpd:"ساعات اليوم",url:"رابط Google Sheets (Apps Script)",
 sync:"مزامنة كل السجلات مع Sheets",pull:"سحب السجلات من Sheets",pulled:"تم السحب من Sheets",pullerr:"تعذر السحب، راجع الرابط",clr:"مسح إضافي وخصومات الشهر",clrl:"مسح سجل الإجازات",sure:"اضغط تاني للتأكيد",added:"تمت الإضافة",synced:"تم الإرسال لـ Sheets",nourl:"حط رابط Sheets في الإعدادات الأول",
 cur:"ج",d:"يوم",dayTot:"إجمالي اليوم",nArc:"الأرشيف",arc:"الشهور السابقة",chart:"الإضافي والخصومات",lvc:"عداد الإجازات السنوية",of:"من",nodata:"لا توجد بيانات",nodate:"اختار التاريخ",nohrs:"ادخل الساعات"},
-en:{ttl:"Salary Calc",lang:"عربي",month:"Month",sal:"Monthly salary",nMain:"Main",nSet:"Settings",bonus:"Manual bonus (amount)",fix:"Fixed bonus (added on top of salary)",fixl:"Fixed bonus",manb:"Manual bonus",sd:"Month start day",base:"Calculation base",period:"Period",basehint:"Calculation base = salary = ",basic:"Base",sum:"Month summary",hr:"Hourly rate",ot:"Overtime",ded:"Deductions",net:"Net salary",add:"Add a day entry",date:"Date",
+en:{look:"Language & appearance",ll:"Language",lth:"Appearance",tl:"Light",td:"Dark",remon:"Remind me on the 25th with net salary",remh:"Shows as a card on top of Main when you open the app on the last day of the pay month (the 25th).",remt:"Today is the last day of the pay month. Your net salary",note:"Note (optional)",save:"Save changes",cancel:"Cancel edit",editt:"Edit entry",saved:"Changes saved",lang:"عربي",month:"Month",sal:"Monthly salary",nMain:"Main",nSet:"Settings",bonus:"Manual bonus (amount)",fix:"Fixed bonus (added on top of salary)",fixl:"Fixed bonus",manb:"Manual bonus",sd:"Month start day",base:"Calculation base",period:"Period",basehint:"Calculation base = salary = ",basic:"Base",sum:"Month summary",hr:"Hourly rate",ot:"Overtime",ded:"Deductions",net:"Net salary",add:"Add a day entry",date:"Date",
 tOt:"Overtime",tDed:"Deduction",tLv:"Leave",hours:"Hours",mult:"Multiplier",half:"Half day",full:"Full day",count:"Count",days:"Days of the month",none:"No entries",
 lv:"Annual",bal:"Balance",used:"Used",rem:"Remaining",set:"Settings",dpm:"Days per month",hpd:"Hours per day",url:"Google Sheets link (Apps Script)",
 sync:"Sync all entries to Sheets",pull:"Load entries from Sheets",pulled:"Loaded from Sheets",pullerr:"Could not load, check the link",clr:"Clear month overtime & deductions",clrl:"Clear leave log",sure:"Tap again to confirm",added:"Added",synced:"Sent to Sheets",nourl:"Set the Sheets link in Settings first",
 cur:"EGP",d:"d",dayTot:"Day total",nArc:"Archive",arc:"Past months",chart:"Overtime & deductions",lvc:"Annual leave counter",of:"of",nodata:"No data",nodate:"Pick a date",nohrs:"Enter hours"}};
 const $=id=>document.getElementById(id);
 let S=JSON.parse(localStorage.getItem("salary_v2")||"null")||{lang:"ar",salary:"",dpm:26,hpd:8,bal:15,url:"",entries:[]};S=Object.assign({fixb:500,sd:26,bonuses:{},theme:"light"},S);S.bonuses=S.bonuses||{};
-let type="ot";
+let type="ot",editId=null;
 const save=()=>localStorage.setItem("salary_v2",JSON.stringify(S));
 const t=k=>T[S.lang][k];
 const f=n=>n.toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});
 const today=new Date();const pad=n=>String(n).padStart(2,"0");
+// one-time migration: manual bonuses were keyed by the START month, now keyed by the END month
+if((S.ver||1)<2){const nb={};Object.keys(S.bonuses).forEach(k=>{const[y,mo]=k.split("-").map(Number);const x=new Date(y,mo,1);nb[`${x.getFullYear()}-${pad(x.getMonth()+1)}`]=S.bonuses[k]});S.bonuses=nb;S.ver=2;localStorage.setItem("salary_v2",JSON.stringify(S))}
+S=Object.assign({remOn:true},S);
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const sdv=()=>Math.min(28,Math.max(1,+S.sd||26));
-function periodOf(m){const[y,mo]=m.split("-").map(Number);const s=new Date(y,mo-1,sdv()),e=new Date(y,mo,sdv()-1);return{s:iso(s),e:iso(e)}}
-const defM=today.getDate()>=sdv()?new Date(today.getFullYear(),today.getMonth(),1):new Date(today.getFullYear(),today.getMonth()-1,1);
-$("month").value=`${defM.getFullYear()}-${pad(defM.getMonth()+1)}`;
+// Pay month is named by the month it ENDS in: month 12 = Nov 26 .. Dec 25
+function periodOf(m){const[y,mo]=m.split("-").map(Number);const sd=sdv();let s,e;if(sd==1){s=new Date(y,mo-1,1);e=new Date(y,mo,0)}else{s=new Date(y,mo-2,sd);e=new Date(y,mo-1,sd-1)}return{s:iso(s),e:iso(e)}}
+$("month").value=mkey(iso(today));
 $("date").value=iso(today);
 let page="main";
 $("month").onchange=()=>{const m=$("month").value;if(m)$("date").value=periodOf(m).s;render()};
@@ -141,15 +158,15 @@ function calc(mm){
 function val(e,c){return e.type=="ot"?c.hr*e.hours*e.mult:e.type=="ded"?-c.dayR*e.days*e.count:0}
 function render(){
   const L=S.lang;document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
-  $("ttl").textContent=t("ttl");$("lang").textContent=t("lang");
+  $("lang").textContent=t("lang");
   $("l_month").textContent=t("month");$("l_sal").textContent=t("sal");$("h_add").textContent=t("add");$("l_date").textContent=t("date");
   $("h_days").textContent=t("days");$("h_leave").textContent=t("lv");$("h_set").textContent=t("set");
-  $("nMain").textContent=t("nMain");$("nSet").textContent=t("nSet");$("nMain").className=page=="main"?"on":"";$("nSet").className=page=="set"?"on":"";$("pMain").style.display=page=="main"?"":"none";$("pSet").style.display=page=="set"?"":"none";$("pArc").style.display=page=="arc"?"":"none";$("nArc").className=page=="arc"?"on":"";$("nArc").textContent=t("nArc");$("h_lvc").textContent=t("lvc");$("h_chart").textContent=t("chart");$("h_arc").textContent=t("arc");$("l_bonus").textContent=t("bonus");$("l_fix").textContent=t("fix");$("l_sd").textContent=t("sd");
+  $("nMainT").textContent=t("nMain");$("nSetT").textContent=t("nSet");$("nMain").className=page=="main"?"on":"";$("nSet").className=page=="set"?"on":"";$("pMain").style.display=page=="main"?"":"none";$("pSet").style.display=page=="set"?"":"none";$("pArc").style.display=page=="arc"?"":"none";$("nArc").className=page=="arc"?"on":"";$("nArcT").textContent=t("nArc");$("h_lvc").textContent=t("lvc");$("h_chart").textContent=t("chart");$("h_arc").textContent=t("arc");$("l_bonus").textContent=t("bonus");$("l_fix").textContent=t("fix");$("l_sd").textContent=t("sd");
   $("l_dpm").textContent=t("dpm");$("l_hpd").textContent=t("hpd");$("l_bal").textContent=t("bal");$("l_url").textContent=t("url");
   $("sync").textContent=t("sync");$("pull").textContent=t("pull");$("clr").textContent=t("clr");$("clrl").textContent=t("clrl");$("add").textContent=t("add");
   $("salary").value=S.salary;$("dpm").value=S.dpm;$("hpd").value=S.hpd;$("bal").value=S.bal;$("url").value=S.url;$("fixb").value=S.fixb;$("sd").value=S.sd;
   const c=calc(),cu=" "+t("cur");$("period").textContent=t("period")+": "+c.p.s+" → "+c.p.e;$("bonus").value=c.man||"";$("basehint").textContent=t("basehint")+f(c.base);
-  $("sum").innerHTML=`<h2 style="margin:0 0 6px;font-size:15px;color:var(--p)">${t("sum")}</h2>
+  $("sum").innerHTML=`<h2 style="margin:0 0 6px">${t("sum")}</h2>
   <div><span>${t("basic")}</span><b>${f(c.base)}</b></div>
   <div><span>${t("fixl")}</span><b class="pos">+${f(c.fix)}</b></div>
   <div><span>${t("manb")}</span><b class="pos">+${f(c.man)}</b></div>
@@ -161,9 +178,14 @@ function render(){
   $("tabs").innerHTML=[["ot","tOt"],["ded","tDed"],["lv","tLv"]].map(([k,n])=>`<button class="${type==k?"on":""}" data-k="${k}">${t(n)}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{type=b.dataset.k;render()});
   let h="";
-  if(type=="ot")h=`<div class="row"><div><label>${t("hours")}</label><input type="number" step="0.25" id="f_h" inputmode="decimal"></div><div><label>${t("mult")}</label><select id="f_m"><option value="1.5">x1.5</option><option value="2">x2</option></select></div></div>`;
-  if(type=="ded")h=`<div class="row"><div><label>${t("tDed")}</label><select id="f_d"><option value="0.5">${t("half")}</option><option value="1">${t("full")}</option></select></div><div><label>${t("count")}</label><input type="number" id="f_c" value="1" min="1"></div></div>`;
+  const ee=editId?S.entries.find(x=>x.id==editId):null;const ev=ee&&ee.type==type?ee:null;
+  if(type=="ot")h=`<div class="row"><div><label>${t("hours")}</label><input type="number" step="0.25" id="f_h" inputmode="decimal" value="${ev?ev.hours:""}"></div><div><label>${t("mult")}</label><select id="f_m"><option value="1.5"${ev&&ev.mult==1.5?" selected":""}>x1.5</option><option value="2"${ev&&ev.mult==2?" selected":""}>x2</option></select></div></div>`;
+  if(type=="ded")h=`<div class="row"><div><label>${t("tDed")}</label><select id="f_d"><option value="0.5"${ev&&ev.days==0.5?" selected":""}>${t("half")}</option><option value="1"${ev&&ev.days==1?" selected":""}>${t("full")}</option></select></div><div><label>${t("count")}</label><input type="number" id="f_c" value="${ev?ev.count:1}" min="1"></div></div>`;
   $("form").innerHTML=h;
+  $("l_note").textContent=t("note");$("h_add").textContent=editId?t("editt"):t("add");$("add").textContent=editId?t("save"):t("add");$("cancelEdit").textContent=t("cancel");$("cancelEdit").style.display=editId?"":"none";
+  $("h_look").textContent=t("look");$("l_lang").textContent=t("ll");$("l_theme").textContent=t("lth");$("thL").textContent=t("tl");$("thD").textContent=t("td");$("l_rem").textContent=t("remon");$("remHint").textContent=t("remh");$("remOn").checked=S.remOn!==false;
+  const cm=mkey(iso(today)),cp=periodOf(cm);
+  $("remind").innerHTML=(S.remOn!==false&&iso(today)==cp.e)?`<div class="card remind"><h2>${t("remt")}</h2><div class="big">${f(calc(cm).net)} ${t("cur")}</div><div class="small">${cp.s} → ${cp.e}</div></div>`:"";
   // days
   const es=S.entries.filter(e=>inP(e,c.p));
   const by={};es.forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
@@ -175,16 +197,18 @@ function render(){
       if(e.type=="ot"){chip=`<span class="chip c-ot">${t("tOt")}</span>`;txt=`${e.hours}h x${e.mult} = +${f(val(e,c))}`}
       else if(e.type=="ded"){chip=`<span class="chip c-ded">${t("tDed")}</span>`;txt=`${e.days==0.5?t("half"):t("full")} x${e.count} = ${f(val(e,c))}`}
       else{chip=`<span class="chip c-lv">${t("tLv")}</span>`;txt="1 "+t("d")}
-      return `<div class="it"><span>${chip}${txt}</span><button data-id="${e.id}">×</button></div>`}).join("");
+      const nt=e.note?`<div class="note">${String(e.note).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]))}</div>`:"";
+      return `<div class="it"><span>${chip}${txt}</span><span><button class="ed" data-id="${e.id}">✎</button><button class="dl" data-id="${e.id}">×</button></span></div>${nt}`}).join("");
     return `<div class="day"><div class="dh"><span>${d}</span><span class="${tot>=0?"pos":"neg"}">${tot>=0?"+":""}${f(tot)}</span></div>${items}</div>`}).join(""):`<div class="small">${t("none")}</div>`;
-  $("days").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.entries=S.entries.filter(e=>e.id!=b.dataset.id);save();render();if(S.url)post([],{del:b.dataset.id})});
+  $("days").querySelectorAll(".dl").forEach(b=>b.onclick=()=>{if(editId==b.dataset.id)editId=null;S.entries=S.entries.filter(e=>e.id!=b.dataset.id);save();render();if(S.url)post([],{del:b.dataset.id})});
+  $("days").querySelectorAll(".ed").forEach(b=>b.onclick=()=>{const e=S.entries.find(x=>x.id==b.dataset.id);if(!e)return;editId=e.id;type=e.type;$("date").value=e.date;$("note").value=e.note||"";render();window.scrollTo({top:0,behavior:"smooth"})});
   const used=S.entries.filter(e=>e.type=="lv").length;
   const lh=leaveHTML(used);$("leave").innerHTML=lh;$("lvc").innerHTML=lh;renderArc();
 }
 function leaveHTML(used){
   const bal=+S.bal||0,rem=bal-used,pc=bal?Math.min(1,used/bal):0,R=40,C=2*Math.PI*R;
-  return `<div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D47A1"/><stop offset="1" stop-color="#42A5F5"/></linearGradient></defs><circle cx="52" cy="52" r="${R}" fill="none" stroke="var(--p2)" stroke-width="10"/><circle cx="52" cy="52" r="${R}" fill="none" stroke="#2196F3" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pc} ${C}" transform="rotate(-90 52 52)"/><text x="52" y="54" text-anchor="middle" font-size="26" font-weight="700" fill="var(--t)">${rem}</text><text x="52" y="72" text-anchor="middle" font-size="11" fill="var(--m)">${t("rem")}</text></svg><div class="lt"><div><span>${t("bal")}</span><b>${bal}</b></div><div><span>${t("used")}</span><b>${used}</b></div></div></div><div class="bar"><i style="width:${pc*100}%"></i></div><div class="small" style="margin-top:6px;text-align:center">${used} ${t("of")} ${bal} ${t("d")}</div>`}
-function mkey(d){const[y,m,dd]=d.split("-").map(Number);const x=dd>=sdv()?new Date(y,m-1,1):new Date(y,m-2,1);return `${x.getFullYear()}-${pad(x.getMonth()+1)}`}
+  return `<div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D47A1"/><stop offset="1" stop-color="#42A5F5"/></linearGradient></defs><circle cx="52" cy="52" r="${R}" fill="none" stroke="var(--p2)" stroke-width="10"/><circle cx="52" cy="52" r="${R}" fill="none" stroke="var(--p)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pc} ${C}" transform="rotate(-90 52 52)"/><text x="52" y="54" text-anchor="middle" font-size="26" font-weight="700" fill="var(--t)">${rem}</text><text x="52" y="72" text-anchor="middle" font-size="11" fill="var(--m)">${t("rem")}</text></svg><div class="lt"><div><span>${t("bal")}</span><b>${bal}</b></div><div><span>${t("used")}</span><b>${used}</b></div></div></div><div class="bar"><i style="width:${pc*100}%"></i></div><div class="small" style="margin-top:6px;text-align:center">${used} ${t("of")} ${bal} ${t("d")}</div>`}
+function mkey(d){const[y,m,dd]=d.split("-").map(Number);const x=(dd>=sdv()&&sdv()>1)?new Date(y,m,1):new Date(y,m-1,1);return `${x.getFullYear()}-${pad(x.getMonth()+1)}`}
 function renderArc(){
   const ks=new Set(S.entries.filter(e=>e.type!="lv").map(e=>mkey(e.date)));ks.add($("month").value);
   const ms=[...ks].sort().reverse();
@@ -195,9 +219,9 @@ function renderArc(){
   const W=320,H=170,bw=16,g=(W-cd.length*bw*2)/(cd.length+1);let sv="";
   [0.25,0.5,0.75,1].forEach(q=>{const y=130-q*100;sv+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--bd)" stroke-dasharray="3 3"/>`});
   cd.forEach((x,i)=>{const x0=g+i*(2*bw+g),h1=x.c.ot/mx*100,h2=x.c.ded/mx*100;
-    sv+=`<rect x="${x0}" y="${130-h1}" width="${bw}" height="${h1}" rx="4" fill="#2E7D32"/><rect x="${x0+bw+2}" y="${130-h2}" width="${bw}" height="${h2}" rx="4" fill="#E65100"/>`;
+    sv+=`<rect x="${x0}" y="${130-h1}" width="${bw}" height="${h1}" rx="4" style="fill:var(--g)"/><rect x="${x0+bw+2}" y="${130-h2}" width="${bw}" height="${h2}" rx="4" style="fill:var(--o)"/>`;
     sv+=`<text x="${x0+bw}" y="150" text-anchor="middle" font-size="11" fill="var(--m)">${x.m.slice(5)}</text><text x="${x0+bw}" y="165" text-anchor="middle" font-size="9" fill="var(--m)">${x.m.slice(0,4)}</text>`});
-  $("chart").innerHTML=cd.length?`<svg viewBox="0 0 ${W} ${H}" width="100%">${sv}</svg><div class="legend"><span><b style="background:#2E7D32"></b>${t("ot")}</span><span><b style="background:#E65100"></b>${t("ded")}</span></div>`:`<div class="small">${t("nodata")}</div>`;
+  $("chart").innerHTML=cd.length?`<svg viewBox="0 0 ${W} ${H}" width="100%">${sv}</svg><div class="legend"><span><b style="background:var(--g)"></b>${t("ot")}</span><span><b style="background:var(--o)"></b>${t("ded")}</span></div>`:`<div class="small">${t("nodata")}</div>`;
 }
 function post(rows,extra){
   if(!S.url){($("msg").textContent=$("msg2").textContent=t("nourl"));return Promise.resolve(false)}
@@ -206,12 +230,17 @@ function post(rows,extra){
 function row(e){const c=calc();return[e.date,e.type=="ot"?"overtime":e.type=="ded"?"deduction":"leave",e.hours||"",e.mult||"",e.days||"",e.count||"",+val(e,c).toFixed(2),e.id]}
 $("add").onclick=()=>{
   const date=$("date").value;if(!date){$("msg").textContent=t("nodate");return}
-  const e={id:Date.now().toString(36),date,type};
+  const e={id:editId||Date.now().toString(36),date,type};
+  const nv=$("note").value.trim();if(nv)e.note=nv;
   if(type=="ot"){e.hours=+$("f_h").value;e.mult=+$("f_m").value;if(!e.hours){$("msg").textContent=t("nohrs");return}}
   if(type=="ded"){e.days=+$("f_d").value;e.count=+$("f_c").value||1}
-  S.entries.push(e);save();render();$("msg").textContent=t("added");
+  if(editId){const i=S.entries.findIndex(x=>x.id==editId);S.entries[i]=e;editId=null;save();$("note").value="";render();$("msg").textContent=t("saved");
+    if(S.url)post([],{del:e.id}).then(()=>post([row(e)]));return}
+  S.entries.push(e);save();$("note").value="";render();$("msg").textContent=t("added");
   if(S.url)post([row(e)]);
 };
+$("cancelEdit").onclick=()=>{editId=null;$("note").value="";render()};
+$("remOn").onchange=()=>{S.remOn=$("remOn").checked;save();render()};
 $("sync").onclick=()=>post(S.entries.map(row),{replace:true});
 $("pull").onclick=()=>{
   if(!S.url){$("msg2").textContent=t("nourl");return}
