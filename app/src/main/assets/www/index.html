@@ -328,7 +328,7 @@ $("pull").onclick=()=>{
   }).catch(()=>{$("msg2").textContent=t("pullerr")});
 };
 $("lang").onclick=()=>{S.lang=S.lang=="ar"?"en":"ar";save();render()};
-function applyTheme(){document.documentElement.dataset.theme=S.theme=="dark"?"dark":"light";$("thL").classList.toggle("on",S.theme!="dark");$("thD").classList.toggle("on",S.theme=="dark")}
+function applyTheme(){document.documentElement.dataset.theme=S.theme=="dark"?"dark":"light";$("thL").classList.toggle("on",S.theme!="dark");$("thD").classList.toggle("on",S.theme=="dark");try{if(window.AndroidTheme)AndroidTheme.set(S.theme=="dark")}catch(e){}}
 $("thL").onclick=()=>{S.theme="light";save();applyTheme()};
 $("thD").onclick=()=>{S.theme="dark";save();applyTheme()};
 [["salary","salary"],["fixb","fixb"],["dpm","dpm"],["hpd","hpd"],["bal","bal"],["sd","sd"]].forEach(([i,k])=>$(i).oninput=()=>{S[k]=$(i).value===""?"":+$(i).value;save();render2()});
@@ -374,4 +374,3 @@ applyTheme();render();
 </script>
 </body>
 </html>
-
